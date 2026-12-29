@@ -1,0 +1,24 @@
+{
+  "name": "open-gesture",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Teach a web page your own hand gestures by showing them a few times. Runs on the device, sends nothing.",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./teach": "./src/teach.js",
+    "./capture": "./src/capture/index.js",
+    "./smooth": "./src/smooth.js",
+    "./learner": "./src/learner.js",
+    "./pack": "./src/pack.js"
+  },
+  "sideEffects": false,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "bench": "node bench/real-hands.mjs",
+    "demo": "node demo/serve.mjs"
+  },
+  "license": "Apache-2.0"
+}

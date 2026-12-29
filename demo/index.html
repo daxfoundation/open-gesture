@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The browser itself refuses any connection that isn't listed here: this site, and the two places the hand model comes from. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mediapipe/; connect-src 'self' https://cdn.jsdelivr.net/npm/@mediapipe/ https://storage.googleapis.com/mediapipe-models/; form-action 'none'">
+<title>Teach it your gestures</title>
+<style>
+  :root { color-scheme: light dark; font: 17px/1.45 system-ui, sans-serif; }
+  body { max-width: 40rem; margin: 0 auto; padding: 1rem; }
+  h1 { font-size: 1.5rem; margin: .2rem 0 .6rem; }
+  canvas { width: 100%; aspect-ratio: 4/3; background: #10151c; border-radius: .6rem; display: block; }
+  #said { font-size: 1.6rem; font-weight: 700; min-height: 2.4rem; margin: .7rem 0 0; }
+  #why { opacity: .75; margin: 0 0 .8rem; min-height: 1.5rem; }
+  button, input { font: inherit; padding: .65rem .9rem; border-radius: .5rem; border: 1px solid #8888; }
+  button { cursor: pointer; } input { flex: 1 1 12rem; min-width: 0; }
+  form, .row { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+  ul { list-style: none; padding: 0; } li { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .3rem 0; }
+</style>
+<h1>Teach it your gestures</h1>
+<canvas id="view" width="640" height="480" role="img" aria-label="The points of your hand, as the camera sees them"></canvas>
+<p id="said" role="status" aria-live="polite"></p>
+<p id="why"></p>
+<div class="row"><button id="start">Start the camera</button></div>
+<form id="teach" hidden>
+  <input id="name" aria-label="Name of the gesture" placeholder="Name it, like: lamp on" maxlength="40" required>
+  <button name="kind" value="still">Teach a hold</button>
+  <button name="kind" value="moving">Teach a movement</button>
+</form>
+<ul id="list"></ul>
+<p>Show each one about five times. The page draws your hand as points and sends nothing. Your gestures are saved in this browser until you remove them.</p>
+<script type="module" src="./demo.js"></script>
+</html>
